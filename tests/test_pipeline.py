@@ -42,7 +42,7 @@ def test_estimates_and_conflicts_excluded():
     assert not any(c.endswith('_USD') or c == 'unidades_vendidas_estimadas' for c in df.columns)
     assert len(df) == json.loads((REPORTS / 'inspeccion.json').read_text())['filas_limpias']
     assert not set(['rating_100', 'gap', 'gap_real', 'studio_main', 'publisher_main']) & set(df.columns)
-    original = ROOT.parent / 'Proyecto' / 'data' / 'processed' / 'games_curated.csv'
+    original = ROOT / 'Anteproyecto' / 'data' / 'processed' / 'games_curated.csv'
     if original.exists():
         assert RAW.read_bytes() == original.read_bytes()
 

@@ -19,15 +19,15 @@
 
 # Documento compilado
 *.pdf
-!DocumentoFinal/main.pdf
-!DocumentoFinal/evidencias/rubrica_proyecto.pdf
+!Documentacion/informe-final/main.pdf
+!Documentacion/informe-final/evidencias/rubrica_proyecto.pdf
 
 # Intermedios de revisión y preferencias locales; las evidencias finales sí se conservan.
-DocumentoFinal/revision/cache_matplotlib/
-DocumentoFinal/revision/revisada/*.png
-Final/reports/revision_predicciones/render_documento/
-Final/reports/weka/.home/
-Final/reports/weka/.preferencias/
+Documentacion/informe-final/revision/cache_matplotlib/
+Documentacion/informe-final/revision/revisada/*.png
+reports/revision_predicciones/render_documento/
+reports/weka/.home/
+reports/weka/.preferencias/
 
 # Archivos temporales de editores y del sistema
 .DS_Store
@@ -39,7 +39,7 @@ Final/reports/weka/.preferencias/
 
 # Claves y respuestas crudas de APIs
 .env
-Proyecto/data/external/
+Anteproyecto/data/external/
 .venv/
 .venv314/
 __pycache__/
@@ -54,3 +54,12 @@ node_modules/
 !.env.example
 .streamlit/secrets.*
 !/.streamlit/config.toml
+
+# Metadatos locales y entornos archivados
+/Documentacion/repositorios-locales/
+/Documentacion/entornos-locales/
+/Documentacion/archivo-raiz/.streamlit/secrets.*
+.impeccable/
+~$*
+*.pem
+*.key

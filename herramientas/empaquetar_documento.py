@@ -5,7 +5,7 @@ import json
 import zipfile
 
 RAIZ = Path(__file__).resolve().parents[1]
-DOCUMENTO = RAIZ / 'DocumentoFinal'
+DOCUMENTO = RAIZ / 'Documentacion/informe-final'
 
 
 def main():
@@ -26,11 +26,11 @@ def main():
     paquete = DOCUMENTO / 'ProyectoMineriaDatos_LaTeX.zip'
     with zipfile.ZipFile(paquete, 'w', zipfile.ZIP_DEFLATED) as z:
         for archivo in archivos:
-            z.write(archivo, Path('DocumentoFinal') / archivo.relative_to(DOCUMENTO))
+            z.write(archivo, Path('Documentacion/informe-final') / archivo.relative_to(DOCUMENTO))
     with zipfile.ZipFile(paquete) as z:
         assert z.testzip() is None
         for nombre, huella in manifiesto.items():
-            assert hashlib.sha256(z.read('DocumentoFinal/' + nombre)).hexdigest() == huella
+            assert hashlib.sha256(z.read('Documentacion/informe-final/' + nombre)).hexdigest() == huella
     print(f'Entrega LaTeX: {len(archivos)} archivos; ZIP y hashes verificados.')
 
 

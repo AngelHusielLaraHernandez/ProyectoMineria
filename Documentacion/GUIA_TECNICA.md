@@ -2,21 +2,21 @@
 
 Proyecto de minería de datos sobre un catálogo curado de videojuegos de Backloggd y Metacritic (1,117 registros, 1,114 elegibles). Contiene un pipeline reproducible (inspección, limpieza, clustering, clasificación) y una app Streamlit con estética Persona 5.
 
-> Alcance: popularidad **relativa** (interacciones en Backloggd) y brecha usuarios–prensa. No mide ventas ni éxito comercial. Resultados y límites: [`reports/evaluacion.md`](reports/evaluacion.md).
+> Alcance: popularidad **relativa** (interacciones en Backloggd) y brecha usuarios–prensa. No mide ventas ni éxito comercial. Resultados y límites: [`reports/evaluacion.md`](../reports/evaluacion.md).
 
 ## 1. Ejecución rápida
 
 ```bash
-cd Final
+# Ejecutar desde la raíz del repositorio
 python3.14 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 .venv/bin/python -m streamlit run app.py   # http://localhost:8501
 .venv/bin/python -m pytest -q              # pruebas (143 en tests/)
 ```
 > [!NOTE]
-> Para regenerar datos, clústeres, modelos, comparativos y manifiesto son equivalentes ambos comandos desde `Final/`: `.venv/bin/python src/run_all.py` o `.venv/bin/python -m src.pipeline`. En el `.venv` local los paquetes de `site-packages` se reutilizaron sin acceso al índice PyPI (`pip check` pasa), por lo que `.venv/bin/` no contiene los wrappers CLI `pytest` ni `streamlit` registrados en `RECORD`; usa siempre `python -m streamlit` y `python -m pytest`.
+> Para regenerar datos, clústeres, modelos, comparativos y manifiesto son equivalentes ambos comandos desde la raíz: `.venv/bin/python src/run_all.py` o `.venv/bin/python -m src.pipeline`. En el `.venv` local los paquetes de `site-packages` se reutilizaron sin acceso al índice PyPI (`pip check` pasa), por lo que `.venv/bin/` no contiene los wrappers CLI `pytest` ni `streamlit` registrados en `RECORD`; usa siempre `python -m streamlit` y `python -m pytest`.
 
-`requirements.txt` fija las versiones (`scikit-learn==1.9.1`, igual que `models/metadata.json`). `requirements-lock.txt` guarda el entorno completo. El entorno `.venv` y el modelo se verificaron con Python 3.14.6. `pip check` pasa. La versión menor figura en `.python-version`. [Metadatos del modelo](models/metadata.json).
+`requirements.txt` fija las versiones (`scikit-learn==1.9.1`, igual que `models/metadata.json`). `requirements-lock.txt` guarda el entorno completo. El entorno `.venv` y el modelo se verificaron con Python 3.14.6. `pip check` pasa. La versión menor figura en `.python-version`. [Metadatos del modelo](../models/metadata.json).
 
 ## 2. Código fuente (`src/`)
 
@@ -55,17 +55,17 @@ pip install -r requirements.txt
 | Predicción | `pages/2_Prediccion.py` | Formulario (incluye década `-1` para fechas no interpretables), brecha contextual del género, probabilidades (`bajo`/`medio`/`alto`, sin calibrar) y 5 vecinos cercanos de entrenamiento. |
 | Acerca del modelo | `pages/3_Acerca_del_modelo.py` | Ficha del bosque activo, comparación en CV anidada `10×5`, contrastes, matriz de confusión, importancia Gini, desempeño por clase con diagnóstico de ausencia y fiabilidad. |
 
-Recursos: `assets/css/persona5.css`, `assets/js/interacciones.js`, `assets/fonts/Persona5main.ttf`, `assets/audio/` (control unificado en barra lateral para BGM y SFX), `assets/img/`. El tema oscuro alineado con `PALETA` (`showSidebarNavigation = false`) está en `.streamlit/config.toml` y `../.streamlit/config.toml`. Los modelos y datos se cachean con `@st.cache_resource` y `@st.cache_data`. Todas las rutas usan `pathlib.Path` relativo a `Final/`. Si falta un artefacto o cambia `huella_pipeline()`, la app indica ejecutar `python -m src.pipeline` (equivalente a `python src/run_all.py`).
+Recursos: `assets/css/persona5.css`, `assets/js/interacciones.js`, `assets/fonts/Persona5main.ttf`, `assets/audio/` (control unificado en barra lateral para BGM y SFX), `assets/img/`. El tema oscuro alineado con `PALETA` (`showSidebarNavigation = false`) está en `.streamlit/config.toml` y `../.streamlit/config.toml`. Los modelos y datos se cachean con `@st.cache_resource` y `@st.cache_data`. Todas las rutas usan `pathlib.Path` relativo a la raíz del repositorio. Si falta un artefacto o cambia `huella_pipeline()`, la app indica ejecutar `python -m src.pipeline` (equivalente a `python src/run_all.py`).
 
 ## 5. Resultados y despliegue
 
-La MLP tuvo mayor F1 macro medio en CV anidada (`0.5538` vs. `0.5495`). Random Forest tuvo menor dispersión y sigue activo (`F1 = 0.5577` y exactitud `56.76 %` en `n = 222` de prueba). Los contrastes de esa pareja son inconclusos (`p >= 0.3876`). Los resultados de la MLP en prueba pertenecen a la corrida histórica. [Comparativo externo](reports/tables/comparativo_modelos.csv), [contrastes](reports/tables/comparacion_estadistica.csv) y [prueba del bosque](reports/tables/metricas_prueba.csv).
+La MLP tuvo mayor F1 macro medio en CV anidada (`0.5538` vs. `0.5495`). Random Forest tuvo menor dispersión y sigue activo (`F1 = 0.5577` y exactitud `56.76 %` en `n = 222` de prueba). Los contrastes de esa pareja son inconclusos (`p >= 0.3876`). Los resultados de la MLP en prueba pertenecen a la corrida histórica. [Comparativo externo](../reports/tables/comparativo_modelos.csv), [contrastes](../reports/tables/comparacion_estadistica.csv) y [prueba del bosque](../reports/tables/metricas_prueba.csv).
 
 Los cortes globales son descriptivos. El Pipeline y las referencias de evaluación se ajustan con los datos de entrenamiento de cada pliegue. El modelo ofrece una estimación orientativa de interacciones de Backloggd y puede desfavorecer géneros de nicho. El estudio carece de ventas observadas.
 
-Para simular el arranque de Community Cloud desde la raíz Git, ejecuta `Final/.venv/bin/python -m streamlit run Final/app.py`. La entrada usa `Final/requirements.txt` y la configuración de la raíz. La guía enlaza la documentación oficial, la selección de Python y la revisión de derechos.
+Para simular el arranque de Community Cloud desde la raíz Git, ejecuta `.venv/bin/python -m streamlit run app.py`. La entrada usa `requirements.txt` y la configuración de la raíz. La guía enlaza la documentación oficial, la selección de Python y la revisión de derechos.
 
-En **Exploración → pestaña Riesgo comercial (GaaS)** se pueden consultar casos documentados por las editoras. La tabla respalda también las secciones de evidencia comercial del PDF. [Casos y fuentes](reports/tables/evidencia_comercial.csv) · [Diseño de comparación por género](reports/riesgo_comercial.md).
+En **Exploración → pestaña Riesgo comercial (GaaS)** se pueden consultar casos documentados por las editoras. La tabla respalda también las secciones de evidencia comercial del PDF. [Casos y fuentes](../reports/tables/evidencia_comercial.csv) · [Diseño de comparación por género](../reports/riesgo_comercial.md).
 
 - No hay despliegue público (ver `reports/despliegue.md`).
 - Orange no tiene corridas verificadas. Weka sí (ver `reports/weka/BITACORA_UNIFICADA.md`).

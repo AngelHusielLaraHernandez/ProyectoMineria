@@ -12,7 +12,7 @@ import re
 RAIZ = Path(__file__).resolve().parents[1]
 NOMBRE = 'BITACORA_UNIFICADA.md'
 EXCLUIDOS = {'.git', '.venv', '.venv314', 'node_modules', '__pycache__',
-             '.cache', '.pytest_cache', 'REVISION_IA', 'dist', 'build',
+             '.cache', '.pytest_cache', 'REVISION_IA', 'revision-ia', 'repositorios-locales', 'entornos-locales', 'dist', 'build',
              '.repositorios_locales', '.home', '.preferencias', 'cache_matplotlib'}
 
 
